@@ -1,5 +1,13 @@
+
 import { useLocation } from "react-router-dom";
-import { Bell, Menu, ChevronRight } from "lucide-react";
+import {
+  Menu,
+  ChevronRight,
+  Sun,
+  Moon,
+  FlaskConical,
+} from "lucide-react";
+import { useTheme } from "../../context/ThemeContext";
 
 const ROUTE_META = {
   "/": { section: "Platform", title: "Overview" },
@@ -13,61 +21,93 @@ const ROUTE_META = {
 
 function Navbar({ onMenuClick }) {
   const { pathname } = useLocation();
+  const { theme, toggleTheme } = useTheme();
+
   const meta = ROUTE_META[pathname] || ROUTE_META["/"];
+  const isDark = theme === "dark";
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-[#E5EAF0] bg-white px-4 sm:px-6 lg:px-8">
-      {/* Left: Mobile menu toggle + Breadcrumb / Page title */}
+    <header
+      className="sticky top-0 z-20 flex h-[76px] items-center justify-between border-b px-4 sm:px-6 lg:px-8"
+      style={{
+        backgroundColor: "var(--bg-sidebar)",
+        borderColor: "var(--border-primary)",
+      }}
+    >
+      {/* Page identity */}
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
           onClick={onMenuClick}
-          className="inline-flex items-center justify-center rounded-lg border border-[#E5EAF0] bg-white p-2 text-[#718096] transition-colors hover:bg-[#F5F7F8] hover:text-[#172B3A] lg:hidden"
+          className="inline-flex items-center justify-center rounded-xl border p-2 transition-colors lg:hidden"
+          style={{
+            backgroundColor: "var(--bg-surface)",
+            borderColor: "var(--border-primary)",
+            color: "var(--text-secondary)",
+          }}
           aria-label="Open navigation menu"
         >
           <Menu className="h-4 w-4" />
         </button>
 
         <div className="min-w-0">
-          <div className="hidden items-center gap-1 text-[11px] font-medium text-[#718096] sm:flex">
+          <div
+            className="hidden items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.13em] sm:flex"
+            style={{ color: "var(--text-muted)" }}
+          >
             <span>MED-02</span>
-            <ChevronRight className="h-3 w-3 text-[#718096]" aria-hidden="true" />
+            <ChevronRight className="h-3 w-3" />
             <span>{meta.section}</span>
           </div>
-          <h1 className="truncate text-base font-semibold tracking-tight text-[#172B3A] sm:text-lg">
+
+          <h1
+            className="truncate text-base font-semibold tracking-tight sm:mt-1 sm:text-lg"
+            style={{ color: "var(--text-primary)" }}
+          >
             {meta.title}
           </h1>
         </div>
       </div>
 
-      {/* Right: Status indicator, Notification icon, User profile */}
-      <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+      {/* Workspace information and controls */}
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
         <div
-          className="hidden items-center gap-2 rounded-full border border-[#E5EAF0] bg-[#F5F7F8] px-3 py-1 text-xs font-medium text-[#172B3A] sm:inline-flex"
-          title="Simulation workspace status"
+          className="hidden items-center gap-2 rounded-full border px-3 py-2 md:flex"
+          style={{
+            backgroundColor: "var(--bg-surface)",
+            borderColor: "var(--border-primary)",
+          }}
         >
-          <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-          <span className="text-[#718096]">Workspace:</span>
-          <span>Ready</span>
+          <FlaskConical
+            className="h-3.5 w-3.5"
+            style={{ color: "var(--accent-primary)" }}
+          />
+          <span
+            className="text-[11px] font-medium"
+            style={{ color: "var(--text-secondary)" }}
+          >
+            Prototype Workspace
+          </span>
         </div>
 
         <button
           type="button"
-          className="relative rounded-lg border border-[#E5EAF0] bg-white p-2 text-[#718096] transition-colors hover:bg-[#F5F7F8] hover:text-[#172B3A]"
-          aria-label="Notifications"
+          onClick={toggleTheme}
+          className="flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-200 hover:scale-[1.03]"
+          style={{
+            backgroundColor: "var(--bg-surface)",
+            borderColor: "var(--border-primary)",
+            color: "var(--text-secondary)",
+          }}
+          aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
+          title={`Switch to ${isDark ? "light" : "dark"} theme`}
         >
-          <Bell className="h-4 w-4" />
+          {isDark ? (
+            <Sun className="h-[18px] w-[18px]" />
+          ) : (
+            <Moon className="h-[18px] w-[18px]" />
+          )}
         </button>
-
-        <div className="flex items-center gap-2.5 border-l border-[#E5EAF0] pl-2 sm:pl-4">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2563EB]/10 text-xs font-semibold text-[#2563EB]">
-            DR
-          </div>
-          <div className="hidden leading-tight md:block">
-            <p className="text-xs font-semibold text-[#172B3A]">Dr. Researcher</p>
-            <p className="text-[11px] text-[#718096]">Bioinformatics Lab</p>
-          </div>
-        </div>
       </div>
     </header>
   );
