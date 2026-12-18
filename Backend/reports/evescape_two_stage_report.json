@@ -1,0 +1,39 @@
+{
+    "dataset": "EVEscape escape_dms_data_20220109",
+    "split": "GroupShuffleSplit by protein site",
+    "random_state": 42,
+    "training_rows": 250000,
+    "testing_rows": 236044,
+    "training_sites": 160,
+    "testing_sites": 41,
+    "training_positive_rows": 48585,
+    "testing_positive_rows": 39215,
+    "training_time_seconds": 6.11,
+    "classification": {
+        "positive_test_prevalence": 0.1661342800494823,
+        "precision_at_0.5": 0.986392742796158,
+        "recall_at_0.5": 0.8484763483360959,
+        "f1_at_0.5": 0.9122513605768572,
+        "roc_auc": 0.9598573874046499,
+        "average_precision": 0.9242976094580415
+    },
+    "positive_magnitude_regression": {
+        "MAE": 0.04446189618809461,
+        "RMSE": 0.1219174136815105,
+        "R2": 0.17338884154853407,
+        "Spearman": 0.4478222377655418
+    },
+    "combined_regression": {
+        "MAE": 0.009869641438658995,
+        "RMSE": 0.05589928465971497,
+        "R2": 0.03908609680478181,
+        "Spearman": 0.4974832988053734
+    },
+    "zero_baseline": {
+        "MAE": 0.007258721779841046,
+        "RMSE": 0.0574849585991655,
+        "R2": -0.01620288232043232,
+        "Spearman": null
+    },
+    "interpretation": "Predicts non-zero experimental assay measurements and their magnitude. Not a clinical immune escape predictor."
+}

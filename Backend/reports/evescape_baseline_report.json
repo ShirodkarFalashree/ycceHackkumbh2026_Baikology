@@ -1,0 +1,45 @@
+{
+    "dataset": "EVEscape escape_data_20220109.csv",
+    "target": "mut_escape",
+    "target_transform": "log1p",
+    "split": "GroupShuffleSplit by substitution",
+    "random_state": 42,
+    "training_rows_used": 250000,
+    "test_rows": 238207,
+    "features": [
+        "site",
+        "condition_year",
+        "wildtype",
+        "mutation",
+        "condition_type",
+        "condition_subtype",
+        "eliciting_virus",
+        "neutralizes_Omicron",
+        "study",
+        "lab"
+    ],
+    "results": [
+        {
+            "model": "Always predict zero",
+            "MAE": 0.006900733169862766,
+            "RMSE": 0.055359097754980435,
+            "R2": -0.015783880337400857,
+            "Spearman": NaN
+        },
+        {
+            "model": "Training median",
+            "MAE": 0.006900733169862766,
+            "RMSE": 0.055359097754980435,
+            "R2": -0.015783880337400857,
+            "Spearman": NaN
+        },
+        {
+            "model": "HistGradientBoosting",
+            "MAE": 0.009202283878876767,
+            "RMSE": 0.05000495866086968,
+            "R2": 0.1712005482818315,
+            "Spearman": 0.5670388879934211
+        }
+    ],
+    "warning": "Held-out substitutions at sites that may occur in training. Not evidence of generalisation to unseen sites or other pathogens."
+}
