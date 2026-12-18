@@ -1,6 +1,7 @@
 
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
+import { AnalysisProvider } from "./context/AnalysisContext";
 import DashboardLayout from "./layouts/DashboardLayout";
 
 import Dashboard from "./pages/Dashboard";
@@ -13,21 +14,23 @@ import EvaluationReport from "./pages/EvaluationReport";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<DashboardLayout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="sequence-analysis" element={<SequenceAnalysis />} />
-          <Route path="mutations" element={<MutationIntelligence />} />
-          <Route path="organ-tropism" element={<OrganTropism />} />
-          <Route path="simulator" element={<InBodySimulator />} />
-          <Route path="vulnerabilities" element={<VulnerabilityExplorer />} />
-          <Route path="evaluation" element={<EvaluationReport />} />
-        </Route>
+    <AnalysisProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<DashboardLayout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="sequence-analysis" element={<SequenceAnalysis />} />
+            <Route path="mutations" element={<MutationIntelligence />} />
+            <Route path="organ-tropism" element={<OrganTropism />} />
+            <Route path="simulator" element={<InBodySimulator />} />
+            <Route path="vulnerabilities" element={<VulnerabilityExplorer />} />
+            <Route path="evaluation" element={<EvaluationReport />} />
+          </Route>
 
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AnalysisProvider>
   );
 }
 

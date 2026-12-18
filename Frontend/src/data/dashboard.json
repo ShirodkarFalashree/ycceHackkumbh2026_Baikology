@@ -1,0 +1,105 @@
+{
+  "dataStatus": "Illustrative Sample Data",
+  "isSampleData": true,
+  "sourceComponent": "src/pages/Dashboard.jsx",
+  "summaryMetrics": [
+    {
+      "id": "sequences",
+      "label": "Sequences Analysed",
+      "value": "24",
+      "context": "Demo FASTA cohort"
+    },
+    {
+      "id": "mutations",
+      "label": "High-Risk Mutations",
+      "value": "7",
+      "context": "Sample flagged loci"
+    },
+    {
+      "id": "organs",
+      "label": "Organs Affected",
+      "value": "5",
+      "context": "Target compartments"
+    },
+    {
+      "id": "vulnerabilities",
+      "label": "Conserved Vulnerability Sites",
+      "value": "12",
+      "context": "Candidate regions"
+    }
+  ],
+  "riskDistribution": [
+    {
+      "category": "Low",
+      "count": 14,
+      "color": "#10B981"
+    },
+    {
+      "category": "Moderate",
+      "count": 8,
+      "color": "#D97706"
+    },
+    {
+      "category": "High",
+      "count": 7,
+      "color": "#DC2626"
+    }
+  ],
+  "organTropism": [
+    {
+      "name": "Nasal",
+      "risk": "High",
+      "score": 82
+    },
+    {
+      "name": "Lung",
+      "risk": "High",
+      "score": 76
+    },
+    {
+      "name": "Gut",
+      "risk": "Moderate",
+      "score": 48
+    },
+    {
+      "name": "CNS",
+      "risk": "Low",
+      "score": 21
+    },
+    {
+      "name": "Liver",
+      "risk": "Moderate",
+      "score": 39
+    }
+  ],
+  "recentAnalyses": [
+    {
+      "id": "DEMO-104",
+      "sequence": "Sample_Pathogen_Alpha_S1.fasta",
+      "mutations": 9,
+      "risk": "High",
+      "status": "Completed (Demo)"
+    },
+    {
+      "id": "DEMO-103",
+      "sequence": "Sample_Pathogen_Beta_RBD.fasta",
+      "mutations": 5,
+      "risk": "Moderate",
+      "status": "Completed (Demo)"
+    },
+    {
+      "id": "DEMO-102",
+      "sequence": "Sample_Reference_WT_02.fasta",
+      "mutations": 2,
+      "risk": "Low",
+      "status": "Completed (Demo)"
+    },
+    {
+      "id": "DEMO-101",
+      "sequence": "Sample_Variant_Gamma_N.fasta",
+      "mutations": 6,
+      "risk": "Moderate",
+      "status": "Completed (Demo)"
+    }
+  ]
+}

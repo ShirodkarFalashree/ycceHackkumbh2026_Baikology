@@ -1,0 +1,63 @@
+{
+  "dataStatus": "Illustrative Sample Data",
+  "isSampleData": true,
+  "sourceComponent": "src/pages/EvaluationReport.jsx",
+  "metrics": [
+    {
+      "id": "auroc",
+      "name": "AUROC",
+      "score": 0.86,
+      "baseline": 0.5,
+      "summary": "Class separation across classification thresholds.",
+      "explanation": "Measures how well a model distinguishes between classes across different thresholds."
+    },
+    {
+      "id": "recall",
+      "name": "Recall",
+      "score": 0.81,
+      "baseline": 0.5,
+      "summary": "Proportion of actual positive cases detected.",
+      "explanation": "Measures how many actual positive cases the model correctly identifies."
+    },
+    {
+      "id": "precision",
+      "name": "Precision",
+      "score": 0.84,
+      "baseline": 0.5,
+      "summary": "Proportion of positive predictions that are correct.",
+      "explanation": "Measures how many predicted positive cases are actually positive."
+    },
+    {
+      "id": "f1",
+      "name": "F1 Score",
+      "score": 0.82,
+      "baseline": 0.5,
+      "summary": "Balanced summary of precision and recall.",
+      "explanation": "Harmonic mean of precision and recall."
+    }
+  ],
+  "configuration": [
+    {
+      "label": "Evaluation Method",
+      "value": "Temporal Holdout"
+    },
+    {
+      "label": "Dataset Split",
+      "value": "Illustrative Train / Validation / Test"
+    },
+    {
+      "label": "Evaluation Status",
+      "value": "Demo / Not Connected"
+    },
+    {
+      "label": "Model Name",
+      "value": "MED-02 Prototype Classifier (Placeholder)"
+    }
+  ],
+  "limitationsNotice": [
+    "All metrics displayed on this page are illustrative sample values.",
+    "Actual evaluation requires the backend model and held-out test data.",
+    "Real performance must be measured on an appropriate temporal holdout dataset.",
+    "No scientific performance claim should be inferred from this prototype."
+  ]
+}

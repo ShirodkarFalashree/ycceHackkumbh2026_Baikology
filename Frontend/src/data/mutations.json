@@ -1,0 +1,80 @@
+{
+  "dataStatus": "Illustrative Sample Data",
+  "isSampleData": true,
+  "sourceComponent": "src/pages/MutationIntelligence.jsx",
+  "riskFilters": ["All", "Low", "Moderate", "High"],
+  "mutations": [
+    {
+      "id": "MUT-N501Y",
+      "refAA": "N",
+      "position": 501,
+      "mutAA": "Y",
+      "escapeRisk": 0.86,
+      "viabilityScore": 0.91,
+      "riskCategory": "High"
+    },
+    {
+      "id": "MUT-E484K",
+      "refAA": "E",
+      "position": 484,
+      "mutAA": "K",
+      "escapeRisk": 0.89,
+      "viabilityScore": 0.84,
+      "riskCategory": "High"
+    },
+    {
+      "id": "MUT-L452R",
+      "refAA": "L",
+      "position": 452,
+      "mutAA": "R",
+      "escapeRisk": 0.78,
+      "viabilityScore": 0.88,
+      "riskCategory": "High"
+    },
+    {
+      "id": "MUT-K417N",
+      "refAA": "K",
+      "position": 417,
+      "mutAA": "N",
+      "escapeRisk": 0.61,
+      "viabilityScore": 0.73,
+      "riskCategory": "Moderate"
+    },
+    {
+      "id": "MUT-T478K",
+      "refAA": "T",
+      "position": 478,
+      "mutAA": "K",
+      "escapeRisk": 0.54,
+      "viabilityScore": 0.82,
+      "riskCategory": "Moderate"
+    },
+    {
+      "id": "MUT-P681H",
+      "refAA": "P",
+      "position": 681,
+      "mutAA": "H",
+      "escapeRisk": 0.47,
+      "viabilityScore": 0.79,
+      "riskCategory": "Moderate"
+    },
+    {
+      "id": "MUT-D614G",
+      "refAA": "D",
+      "position": 614,
+      "mutAA": "G",
+      "escapeRisk": 0.24,
+      "viabilityScore": 0.94,
+      "riskCategory": "Low"
+    },
+    {
+      "id": "MUT-S371L",
+      "refAA": "S",
+      "position": 371,
+      "mutAA": "L",
+      "escapeRisk": 0.29,
+      "viabilityScore": 0.65,
+      "riskCategory": "Low"
+    }
+  ]
+}

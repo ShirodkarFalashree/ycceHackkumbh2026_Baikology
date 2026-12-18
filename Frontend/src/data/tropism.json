@@ -1,0 +1,52 @@
+{
+  "dataStatus": "Illustrative Sample Data",
+  "isSampleData": true,
+  "sourceComponent": "src/pages/OrganTropism.jsx",
+  "organs": [
+    {
+      "id": "nasal",
+      "name": "Nasal",
+      "score": 82,
+      "riskCategory": "High",
+      "status": "Primary Target (Sample)",
+      "color": "#DC2626",
+      "description": "Illustrative placeholder: Upper respiratory epithelium is shown with a high sample tropism index to demonstrate primary entry-site visualization."
+    },
+    {
+      "id": "lung",
+      "name": "Lung",
+      "score": 76,
+      "riskCategory": "High",
+      "status": "Primary Target (Sample)",
+      "color": "#DC2626",
+      "description": "Illustrative placeholder: Lower respiratory compartment is assigned a high sample score for demonstrating pulmonary distribution layout."
+    },
+    {
+      "id": "gut",
+      "name": "Gut",
+      "score": 48,
+      "riskCategory": "Moderate",
+      "status": "Secondary Target (Sample)",
+      "color": "#D97706",
+      "description": "Illustrative placeholder: Gastrointestinal tissue is configured with a moderate sample score to represent intermediate compartment affinity."
+    },
+    {
+      "id": "cns",
+      "name": "CNS",
+      "score": 21,
+      "riskCategory": "Low",
+      "status": "Low Affinity (Sample)",
+      "color": "#10B981",
+      "description": "Illustrative placeholder: Central nervous system compartment is shown with a low sample score for baseline comparison."
+    },
+    {
+      "id": "liver",
+      "name": "Liver",
+      "score": 39,
+      "riskCategory": "Moderate",
+      "status": "Secondary Target (Sample)",
+      "color": "#D97706",
+      "description": "Illustrative placeholder: Hepatic tissue displays a moderate sample score to illustrate multi-organ comparison metrics."
+    }
+  ]
+}

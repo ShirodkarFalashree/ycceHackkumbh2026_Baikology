@@ -18,68 +18,22 @@ import {
   Cell,
 } from "recharts";
 
-const SAMPLE_ORGANS = [
-  {
-    id: "nasal",
-    name: "Nasal",
-    score: 82,
-    riskCategory: "High",
-    status: "Primary Target (Sample)",
-    icon: Wind,
-    color: "#DC2626",
-    barClass: "bg-red-600",
-    description:
-      "Illustrative placeholder: Upper respiratory epithelium is shown with a high sample tropism index to demonstrate primary entry-site visualization.",
-  },
-  {
-    id: "lung",
-    name: "Lung",
-    score: 76,
-    riskCategory: "High",
-    status: "Primary Target (Sample)",
-    icon: Activity,
-    color: "#DC2626",
-    barClass: "bg-red-600",
-    description:
-      "Illustrative placeholder: Lower respiratory compartment is assigned a high sample score for demonstrating pulmonary distribution layout.",
-  },
-  {
-    id: "gut",
-    name: "Gut",
-    score: 48,
-    riskCategory: "Moderate",
-    status: "Secondary Target (Sample)",
-    icon: FlaskConical,
-    color: "#D97706",
-    barClass: "bg-amber-500",
-    description:
-      "Illustrative placeholder: Gastrointestinal tissue is configured with a moderate sample score to represent intermediate compartment affinity.",
-  },
-  {
-    id: "cns",
-    name: "CNS",
-    score: 21,
-    riskCategory: "Low",
-    status: "Low Affinity (Sample)",
-    icon: Brain,
-    color: "#10B981",
-    barClass: "bg-emerald-600",
-    description:
-      "Illustrative placeholder: Central nervous system compartment is shown with a low sample score for baseline comparison.",
-  },
-  {
-    id: "liver",
-    name: "Liver",
-    score: 39,
-    riskCategory: "Moderate",
-    status: "Secondary Target (Sample)",
-    icon: Stethoscope,
-    color: "#D97706",
-    barClass: "bg-amber-500",
-    description:
-      "Illustrative placeholder: Hepatic tissue displays a moderate sample score to illustrate multi-organ comparison metrics.",
-  },
-];
+import tropismData from "../data/tropism.json";
+import AnalysisContextBanner from "../components/common/AnalysisContextBanner";
+import { useAnalysis } from "../hooks/useAnalysis";
+import { resolveModuleDataSource } from "../utils/formatters";
+
+const ORGAN_UI_META = {
+  nasal: { icon: Wind, barClass: "bg-red-600" },
+  lung: { icon: Activity, barClass: "bg-red-600" },
+  gut: { icon: FlaskConical, barClass: "bg-amber-500" },
+  cns: { icon: Brain, barClass: "bg-emerald-600" },
+  liver: { icon: Stethoscope, barClass: "bg-amber-500" },
+};
+
+const REFERENCE_ORGANS = tropismData?.organs ?? [];
+const SAMPLE_STATUS_LABEL =
+  tropismData?.dataStatus || "Illustrative Reference Data";
 
 function SampleBadge({ label = "Illustrative Sample Data" }) {
   return (
@@ -109,16 +63,32 @@ function RiskBadge({ category }) {
 }
 
 function OrganTropism() {
-  const [selectedOrganId, setSelectedOrganId] = useState(SAMPLE_ORGANS[0].id);
+  const { selectedAnalysis } = useAnalysis();
+  const dataSource = useMemo(
+    () =>
+      resolveModuleDataSource({
+        selectedAnalysis,
+        resultKey: "tropism",
+        sampleData: REFERENCE_ORGANS,
+        sampleLabel: SAMPLE_STATUS_LABEL,
+      }),
+    [selectedAnalysis]
+  );
+
+  const activeOrgans = dataSource.data;
+
+  const [selectedOrganId, setSelectedOrganId] = useState(
+    activeOrgans[0]?.id ?? ""
+  );
 
   const selectedOrgan = useMemo(
     () =>
-      SAMPLE_ORGANS.find((organ) => organ.id === selectedOrganId) ||
-      SAMPLE_ORGANS[0],
-    [selectedOrganId]
+      activeOrgans.find((organ) => organ.id === selectedOrganId) ||
+      activeOrgans[0],
+    [activeOrgans, selectedOrganId]
   );
 
-  const SelectedIcon = selectedOrgan.icon;
+  const SelectedIcon = ORGAN_UI_META[selectedOrgan?.id]?.icon || Activity;
 
   return (
     <div className="space-y-6">
@@ -129,7 +99,7 @@ function OrganTropism() {
             <h2 className="text-xl font-semibold tracking-tight text-[#172B3A] sm:text-2xl">
               Organ Tropism
             </h2>
-            <SampleBadge label="Sample Data" />
+            <SampleBadge label={dataSource.sourceLabel} />
           </div>
           <p className="mt-1 text-sm text-[#718096]">
             Explore illustrative organ-level pathogen distribution patterns.
@@ -137,12 +107,19 @@ function OrganTropism() {
         </div>
       </div>
 
+      {/* Shared Analysis Context */}
+      <AnalysisContextBanner moduleKey="tropism" />
+
       {/* 2. Organ Overview Cards */}
       <section aria-label="Organ tropism overview cards">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {SAMPLE_ORGANS.map((organ) => {
-            const Icon = organ.icon;
-            const isSelected = organ.id === selectedOrgan.id;
+          {activeOrgans.map((organ) => {
+            const ui = ORGAN_UI_META[organ.id] || {
+              icon: Activity,
+              barClass: "bg-slate-500",
+            };
+            const Icon = ui.icon;
+            const isSelected = organ.id === selectedOrgan?.id;
 
             return (
               <button
@@ -185,7 +162,7 @@ function OrganTropism() {
 
                 <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#E5EAF0]">
                   <div
-                    className={`h-full rounded-full ${organ.barClass}`}
+                    className={`h-full rounded-full ${ui.barClass}`}
                     style={{ width: `${organ.score}%` }}
                   />
                 </div>
@@ -214,7 +191,7 @@ function OrganTropism() {
           <div className="mt-5 h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
-                data={SAMPLE_ORGANS}
+                data={activeOrgans}
                 margin={{ top: 10, right: 16, left: 0, bottom: 16 }}
               >
                 <CartesianGrid
@@ -265,11 +242,11 @@ function OrganTropism() {
                   radius={[6, 6, 0, 0]}
                   barSize={44}
                 >
-                  {SAMPLE_ORGANS.map((organ) => (
+                  {activeOrgans.map((organ) => (
                     <Cell
                       key={organ.id}
                       fill={organ.color}
-                      fillOpacity={organ.id === selectedOrgan.id ? 1 : 0.72}
+                      fillOpacity={organ.id === selectedOrgan?.id ? 1 : 0.72}
                     />
                   ))}
                 </Bar>
@@ -295,55 +272,61 @@ function OrganTropism() {
             <SampleBadge />
           </div>
 
-          <div className="mt-4 space-y-4">
-            <div className="flex items-center justify-between gap-3 rounded-lg border border-[#E5EAF0] bg-[#F5F7F8] px-4 py-3">
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5EAF0] bg-white text-[#2563EB]">
-                  <SelectedIcon className="h-4 w-4" aria-hidden="true" />
+          {selectedOrgan ? (
+            <div className="mt-4 space-y-4">
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-[#E5EAF0] bg-[#F5F7F8] px-4 py-3">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5EAF0] bg-white text-[#2563EB]">
+                    <SelectedIcon className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <span className="block text-[11px] font-medium uppercase tracking-wider text-[#718096]">
+                      Selected Organ
+                    </span>
+                    <span className="text-base font-semibold text-[#172B3A]">
+                      {selectedOrgan.name}
+                    </span>
+                  </div>
                 </div>
-                <div>
-                  <span className="block text-[11px] font-medium uppercase tracking-wider text-[#718096]">
-                    Selected Organ
-                  </span>
-                  <span className="text-base font-semibold text-[#172B3A]">
-                    {selectedOrgan.name}
-                  </span>
+                <RiskBadge category={selectedOrgan.riskCategory} />
+              </div>
+
+              <dl className="grid grid-cols-2 gap-3">
+                <div className="rounded-lg border border-[#E5EAF0] bg-white p-3">
+                  <dt className="text-xs text-[#718096]">
+                    Illustrative Tropism Score
+                  </dt>
+                  <dd className="mt-1 font-mono text-lg font-semibold text-[#172B3A]">
+                    {selectedOrgan.score}%
+                  </dd>
                 </div>
+
+                <div className="rounded-lg border border-[#E5EAF0] bg-white p-3">
+                  <dt className="text-xs text-[#718096]">Risk Category</dt>
+                  <dd className="mt-1 text-sm font-semibold text-[#172B3A]">
+                    {selectedOrgan.riskCategory}
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="rounded-lg border border-[#E5EAF0] bg-white p-3.5 text-xs leading-relaxed text-[#718096]">
+                {selectedOrgan.description}
               </div>
-              <RiskBadge category={selectedOrgan.riskCategory} />
-            </div>
 
-            <dl className="grid grid-cols-2 gap-3">
-              <div className="rounded-lg border border-[#E5EAF0] bg-white p-3">
-                <dt className="text-xs text-[#718096]">
-                  Illustrative Tropism Score
-                </dt>
-                <dd className="mt-1 font-mono text-lg font-semibold text-[#172B3A]">
-                  {selectedOrgan.score}%
-                </dd>
+              <div className="rounded-lg border border-[#E5EAF0] bg-[#F5F7F8]/80 p-3 text-xs leading-relaxed text-[#718096]">
+                <span className="font-medium text-[#172B3A]">
+                  Illustrative Sample Data:{" "}
+                </span>
+                All values shown for {selectedOrgan.name} are static placeholder
+                metrics for interface demonstration and do not represent a clinical
+                or biological conclusion.
               </div>
-
-              <div className="rounded-lg border border-[#E5EAF0] bg-white p-3">
-                <dt className="text-xs text-[#718096]">Risk Category</dt>
-                <dd className="mt-1 text-sm font-semibold text-[#172B3A]">
-                  {selectedOrgan.riskCategory}
-                </dd>
-              </div>
-            </dl>
-
-            <div className="rounded-lg border border-[#E5EAF0] bg-white p-3.5 text-xs leading-relaxed text-[#718096]">
-              {selectedOrgan.description}
             </div>
-
-            <div className="rounded-lg border border-[#E5EAF0] bg-[#F5F7F8]/80 p-3 text-xs leading-relaxed text-[#718096]">
-              <span className="font-medium text-[#172B3A]">
-                Illustrative Sample Data:{" "}
-              </span>
-              All values shown for {selectedOrgan.name} are static placeholder
-              metrics for interface demonstration and do not represent a clinical
-              or biological conclusion.
-            </div>
-          </div>
+          ) : (
+            <p className="mt-4 text-xs text-[#718096]">
+              No organ tropism records available.
+            </p>
+          )}
         </section>
       </div>
 
@@ -372,8 +355,8 @@ function OrganTropism() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E5EAF0]">
-              {SAMPLE_ORGANS.map((organ) => {
-                const isSelected = organ.id === selectedOrgan.id;
+              {activeOrgans.map((organ) => {
+                const isSelected = organ.id === selectedOrgan?.id;
                 return (
                   <tr
                     key={organ.id}

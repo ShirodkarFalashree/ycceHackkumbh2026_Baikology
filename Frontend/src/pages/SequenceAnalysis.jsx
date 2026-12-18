@@ -39,8 +39,26 @@ function analyzeSequenceInput(rawInput) {
   }
 
   const lines = rawInput.split(/\r?\n/);
-  const hasFastaHeader = lines.some((line) => line.trim().startsWith(">"));
-  const format = hasFastaHeader ? "FASTA" : "Raw Sequence";
+  const headerLines = lines.filter((line) => line.trim().startsWith(">"));
+  const hasFastaHeader = headerLines.length > 0;
+  const format = hasFastaHeader
+    ? headerLines.length > 1
+      ? "Multi-FASTA (Unsupported)"
+      : "FASTA"
+    : "Raw Sequence";
+
+  if (headerLines.length > 1) {
+    return {
+      isEmpty: false,
+      format,
+      sequenceLength: 0,
+      aminoAcidCount: 0,
+      invalidCharacters: [],
+      invalidCount: 0,
+      isValid: false,
+      validationMessage: `Multiple FASTA records detected (${headerLines.length}). Please submit a single protein sequence per analysis.`,
+    };
+  }
 
   // Exclude FASTA header lines starting with '>' and strip whitespace/line breaks
   const sequenceBody = lines

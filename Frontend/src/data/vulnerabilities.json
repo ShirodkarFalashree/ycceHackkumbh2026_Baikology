@@ -1,0 +1,83 @@
+{
+  "dataStatus": "Illustrative Sample Data",
+  "isSampleData": true,
+  "sourceComponent": "src/pages/VulnerabilityExplorer.jsx",
+  "classificationFilters": [
+    "All",
+    "Conserved",
+    "Moderate Conservation",
+    "Variable"
+  ],
+  "sites": [
+    {
+      "id": "SITE-01",
+      "region": "RBD Core (395–412)",
+      "conservationScore": 0.94,
+      "escapeRiskScore": 0.18,
+      "classification": "Conserved",
+      "reviewStatus": "Lower Relative Risk",
+      "color": "#10B981",
+      "explanation": "Illustrative indicator: High sample conservation paired with a lower comparative escape-risk value in this demo dataset."
+    },
+    {
+      "id": "SITE-02",
+      "region": "S2 Fusion Stem (815–833)",
+      "conservationScore": 0.91,
+      "escapeRiskScore": 0.22,
+      "classification": "Conserved",
+      "reviewStatus": "Lower Relative Risk",
+      "color": "#10B981",
+      "explanation": "Illustrative indicator: Represents a conserved sample segment with minimal simulated variation across the demo cohort."
+    },
+    {
+      "id": "SITE-03",
+      "region": "HR1 Helix (912–934)",
+      "conservationScore": 0.87,
+      "escapeRiskScore": 0.29,
+      "classification": "Conserved",
+      "reviewStatus": "Lower Relative Risk",
+      "color": "#10B981",
+      "explanation": "Illustrative indicator: Demonstrates high sample sequence stability and a lower comparative escape-risk score."
+    },
+    {
+      "id": "SITE-04",
+      "region": "NTD Loop (140–158)",
+      "conservationScore": 0.62,
+      "escapeRiskScore": 0.56,
+      "classification": "Moderate Conservation",
+      "reviewStatus": "Needs Review",
+      "color": "#D97706",
+      "explanation": "Illustrative indicator: Intermediate sample conservation with moderate comparative escape-risk variation."
+    },
+    {
+      "id": "SITE-05",
+      "region": "RBD Ridge (475–492)",
+      "conservationScore": 0.38,
+      "escapeRiskScore": 0.84,
+      "classification": "Variable",
+      "reviewStatus": "Needs Review",
+      "color": "#DC2626",
+      "explanation": "Illustrative indicator: Lower sample conservation alongside an elevated comparative escape-risk value."
+    },
+    {
+      "id": "SITE-06",
+      "region": "S1/S2 Junction (675–690)",
+      "conservationScore": 0.58,
+      "escapeRiskScore": 0.63,
+      "classification": "Moderate Conservation",
+      "reviewStatus": "Needs Review",
+      "color": "#D97706",
+      "explanation": "Illustrative indicator: Moderate sample conservation and comparative escape-risk score flagged for review."
+    },
+    {
+      "id": "SITE-07",
+      "region": "RBM Motif (498–508)",
+      "conservationScore": 0.32,
+      "escapeRiskScore": 0.89,
+      "classification": "Variable",
+      "reviewStatus": "Needs Review",
+      "color": "#DC2626",
+      "explanation": "Illustrative indicator: Variable sample region with a high comparative escape-risk indicator in the demo set."
+    }
+  ]
+}

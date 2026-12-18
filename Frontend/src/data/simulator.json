@@ -1,0 +1,52 @@
+{
+  "dataStatus": "Illustrative Sample Data",
+  "isSampleData": true,
+  "sourceComponent": "src/pages/InBodySimulator.jsx",
+  "durations": [7, 14, 21, 28],
+  "defaultInitialLoad": "100",
+  "defaultSelectedCompartments": ["nasal", "lung", "gut"],
+  "compartments": [
+    {
+      "id": "nasal",
+      "name": "Nasal",
+      "color": "#2563EB",
+      "trend": "Decreasing"
+    },
+    {
+      "id": "lung",
+      "name": "Lung",
+      "color": "#DC2626",
+      "trend": "Increasing"
+    },
+    {
+      "id": "gut",
+      "name": "Gut",
+      "color": "#D97706",
+      "trend": "Stable"
+    },
+    {
+      "id": "cns",
+      "name": "CNS",
+      "color": "#10B981",
+      "trend": "Stable"
+    },
+    {
+      "id": "liver",
+      "name": "Liver",
+      "color": "#7C3AED",
+      "trend": "Decreasing"
+    }
+  ],
+  "timeSeries": [
+    { "day": 0, "nasal": 42, "lung": 18, "gut": 10, "cns": 4, "liver": 8 },
+    { "day": 2, "nasal": 68, "lung": 34, "gut": 16, "cns": 6, "liver": 14 },
+    { "day": 4, "nasal": 84, "lung": 52, "gut": 24, "cns": 9, "liver": 21 },
+    { "day": 7, "nasal": 76, "lung": 71, "gut": 31, "cns": 12, "liver": 26 },
+    { "day": 10, "nasal": 58, "lung": 83, "gut": 35, "cns": 14, "liver": 24 },
+    { "day": 14, "nasal": 41, "lung": 88, "gut": 34, "cns": 15, "liver": 19 },
+    { "day": 18, "nasal": 29, "lung": 79, "gut": 32, "cns": 14, "liver": 15 },
+    { "day": 21, "nasal": 20, "lung": 67, "gut": 30, "cns": 13, "liver": 12 },
+    { "day": 24, "nasal": 14, "lung": 54, "gut": 28, "cns": 12, "liver": 10 },
+    { "day": 28, "nasal": 10, "lung": 44, "gut": 26, "cns": 11, "liver": 8 }
+  ]
+}

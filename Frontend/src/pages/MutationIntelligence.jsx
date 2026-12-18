@@ -20,82 +20,20 @@ import {
   Cell,
 } from "recharts";
 
-const SAMPLE_MUTATIONS = [
-  {
-    id: "MUT-N501Y",
-    refAA: "N",
-    position: 501,
-    mutAA: "Y",
-    escapeRisk: 0.86,
-    viabilityScore: 0.91,
-    riskCategory: "High",
-  },
-  {
-    id: "MUT-E484K",
-    refAA: "E",
-    position: 484,
-    mutAA: "K",
-    escapeRisk: 0.89,
-    viabilityScore: 0.84,
-    riskCategory: "High",
-  },
-  {
-    id: "MUT-L452R",
-    refAA: "L",
-    position: 452,
-    mutAA: "R",
-    escapeRisk: 0.78,
-    viabilityScore: 0.88,
-    riskCategory: "High",
-  },
-  {
-    id: "MUT-K417N",
-    refAA: "K",
-    position: 417,
-    mutAA: "N",
-    escapeRisk: 0.61,
-    viabilityScore: 0.73,
-    riskCategory: "Moderate",
-  },
-  {
-    id: "MUT-T478K",
-    refAA: "T",
-    position: 478,
-    mutAA: "K",
-    escapeRisk: 0.54,
-    viabilityScore: 0.82,
-    riskCategory: "Moderate",
-  },
-  {
-    id: "MUT-P681H",
-    refAA: "P",
-    position: 681,
-    mutAA: "H",
-    escapeRisk: 0.47,
-    viabilityScore: 0.79,
-    riskCategory: "Moderate",
-  },
-  {
-    id: "MUT-D614G",
-    refAA: "D",
-    position: 614,
-    mutAA: "G",
-    escapeRisk: 0.24,
-    viabilityScore: 0.94,
-    riskCategory: "Low",
-  },
-  {
-    id: "MUT-S371L",
-    refAA: "S",
-    position: 371,
-    mutAA: "L",
-    escapeRisk: 0.29,
-    viabilityScore: 0.65,
-    riskCategory: "Low",
-  },
-];
+import mutationsData from "../data/mutations.json";
+import AnalysisContextBanner from "../components/common/AnalysisContextBanner";
+import { useAnalysis } from "../hooks/useAnalysis";
+import { resolveModuleDataSource } from "../utils/formatters";
 
-const RISK_FILTERS = ["All", "Low", "Moderate", "High"];
+const REFERENCE_MUTATIONS = mutationsData?.mutations ?? [];
+const RISK_FILTERS = mutationsData?.riskFilters ?? [
+  "All",
+  "Low",
+  "Moderate",
+  "High",
+];
+const SAMPLE_STATUS_LABEL =
+  mutationsData?.dataStatus || "Illustrative Reference Data";
 
 function SampleBadge({ label = "Sample Data" }) {
   return (
@@ -125,23 +63,39 @@ function RiskBadge({ category }) {
 }
 
 function MutationIntelligence() {
+  const { selectedAnalysis } = useAnalysis();
+  const dataSource = useMemo(
+    () =>
+      resolveModuleDataSource({
+        selectedAnalysis,
+        resultKey: "mutations",
+        sampleData: REFERENCE_MUTATIONS,
+        sampleLabel: SAMPLE_STATUS_LABEL,
+      }),
+    [selectedAnalysis]
+  );
+
+  const activeMutations = dataSource.data;
+
   const [searchQuery, setSearchQuery] = useState("");
   const [riskFilter, setRiskFilter] = useState("All");
-  const [selectedId, setSelectedId] = useState(SAMPLE_MUTATIONS[0].id);
+  const [selectedId, setSelectedId] = useState(
+    activeMutations[0]?.id ?? ""
+  );
 
   const summaryCounts = useMemo(() => {
-    const high = SAMPLE_MUTATIONS.filter((m) => m.riskCategory === "High").length;
-    const moderate = SAMPLE_MUTATIONS.filter(
+    const high = activeMutations.filter((m) => m.riskCategory === "High").length;
+    const moderate = activeMutations.filter(
       (m) => m.riskCategory === "Moderate"
     ).length;
-    const low = SAMPLE_MUTATIONS.filter((m) => m.riskCategory === "Low").length;
+    const low = activeMutations.filter((m) => m.riskCategory === "Low").length;
     return {
-      total: SAMPLE_MUTATIONS.length,
+      total: activeMutations.length,
       high,
       moderate,
       low,
     };
-  }, []);
+  }, [activeMutations]);
 
   const chartData = useMemo(
     () => [
@@ -158,7 +112,7 @@ function MutationIntelligence() {
 
   const filteredMutations = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    return SAMPLE_MUTATIONS.filter((item) => {
+    return activeMutations.filter((item) => {
       const matchesRisk =
         riskFilter === "All" || item.riskCategory === riskFilter;
       if (!matchesRisk) return false;
@@ -171,13 +125,13 @@ function MutationIntelligence() {
         String(item.position).includes(query)
       );
     });
-  }, [searchQuery, riskFilter]);
+  }, [activeMutations, searchQuery, riskFilter]);
 
   const selectedMutation = useMemo(
     () =>
-      SAMPLE_MUTATIONS.find((item) => item.id === selectedId) ||
-      SAMPLE_MUTATIONS[0],
-    [selectedId]
+      activeMutations.find((item) => item.id === selectedId) ||
+      activeMutations[0],
+    [activeMutations, selectedId]
   );
 
   const summaryCards = [
@@ -229,13 +183,16 @@ function MutationIntelligence() {
             <h2 className="text-xl font-semibold tracking-tight text-[#172B3A] sm:text-2xl">
               Mutation Intelligence
             </h2>
-            <SampleBadge label="Sample Data" />
+            <SampleBadge label={dataSource.sourceLabel} />
           </div>
           <p className="mt-1 text-sm text-[#718096]">
             Explore mutation-level risk, immune escape potential and pathogen viability.
           </p>
         </div>
       </div>
+
+      {/* Shared Analysis Context */}
+      <AnalysisContextBanner moduleKey="mutations" />
 
       {/* Summary Cards */}
       <section aria-label="Mutation summary metrics">
@@ -349,66 +306,72 @@ function MutationIntelligence() {
             <SampleBadge />
           </div>
 
-          <div className="mt-4 space-y-4">
-            <div className="flex items-center justify-between gap-3 rounded-lg border border-[#E5EAF0] bg-[#F5F7F8] px-4 py-3">
-              <div>
-                <span className="block text-[11px] font-medium uppercase tracking-wider text-[#718096]">
-                  Mutation Identifier
-                </span>
-                <span className="font-mono text-base font-semibold text-[#2563EB]">
+          {selectedMutation ? (
+            <div className="mt-4 space-y-4">
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-[#E5EAF0] bg-[#F5F7F8] px-4 py-3">
+                <div>
+                  <span className="block text-[11px] font-medium uppercase tracking-wider text-[#718096]">
+                    Mutation Identifier
+                  </span>
+                  <span className="font-mono text-base font-semibold text-[#2563EB]">
+                    {selectedMutation.id}
+                  </span>
+                </div>
+                <RiskBadge category={selectedMutation.riskCategory} />
+              </div>
+
+              <dl className="grid grid-cols-2 gap-3">
+                <div className="rounded-lg border border-[#E5EAF0] bg-white p-3">
+                  <dt className="text-xs text-[#718096]">Substitution</dt>
+                  <dd className="mt-1 flex items-center gap-1.5 font-mono text-sm font-semibold text-[#172B3A]">
+                    <span>{selectedMutation.refAA}</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-[#718096]" aria-hidden="true" />
+                    <span>{selectedMutation.mutAA}</span>
+                  </dd>
+                </div>
+
+                <div className="rounded-lg border border-[#E5EAF0] bg-white p-3">
+                  <dt className="text-xs text-[#718096]">Position</dt>
+                  <dd className="mt-1 font-mono text-sm font-semibold text-[#172B3A]">
+                    {selectedMutation.position}
+                  </dd>
+                </div>
+
+                <div className="rounded-lg border border-[#E5EAF0] bg-white p-3">
+                  <dt className="text-xs text-[#718096]">Sample Escape Risk</dt>
+                  <dd className="mt-1 font-mono text-sm font-semibold text-[#172B3A]">
+                    {(selectedMutation.escapeRisk * 100).toFixed(0)}%{" "}
+                    <span className="text-xs font-normal text-[#718096]">
+                      ({selectedMutation.escapeRisk.toFixed(2)})
+                    </span>
+                  </dd>
+                </div>
+
+                <div className="rounded-lg border border-[#E5EAF0] bg-white p-3">
+                  <dt className="text-xs text-[#718096]">Sample Viability Score</dt>
+                  <dd className="mt-1 font-mono text-sm font-semibold text-[#172B3A]">
+                    {(selectedMutation.viabilityScore * 100).toFixed(0)}%{" "}
+                    <span className="text-xs font-normal text-[#718096]">
+                      ({selectedMutation.viabilityScore.toFixed(2)})
+                    </span>
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="rounded-lg border border-[#E5EAF0] bg-[#F5F7F8]/70 p-3 text-xs leading-relaxed text-[#718096]">
+                <span className="font-medium text-[#172B3A]">Illustrative Note: </span>
+                The scores and substitution metrics shown above for{" "}
+                <span className="font-mono font-medium text-[#172B3A]">
                   {selectedMutation.id}
-                </span>
+                </span>{" "}
+                are static sample data for UI demonstration and do not represent actual biological predictions.
               </div>
-              <RiskBadge category={selectedMutation.riskCategory} />
             </div>
-
-            <dl className="grid grid-cols-2 gap-3">
-              <div className="rounded-lg border border-[#E5EAF0] bg-white p-3">
-                <dt className="text-xs text-[#718096]">Substitution</dt>
-                <dd className="mt-1 flex items-center gap-1.5 font-mono text-sm font-semibold text-[#172B3A]">
-                  <span>{selectedMutation.refAA}</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#718096]" aria-hidden="true" />
-                  <span>{selectedMutation.mutAA}</span>
-                </dd>
-              </div>
-
-              <div className="rounded-lg border border-[#E5EAF0] bg-white p-3">
-                <dt className="text-xs text-[#718096]">Position</dt>
-                <dd className="mt-1 font-mono text-sm font-semibold text-[#172B3A]">
-                  {selectedMutation.position}
-                </dd>
-              </div>
-
-              <div className="rounded-lg border border-[#E5EAF0] bg-white p-3">
-                <dt className="text-xs text-[#718096]">Sample Escape Risk</dt>
-                <dd className="mt-1 font-mono text-sm font-semibold text-[#172B3A]">
-                  {(selectedMutation.escapeRisk * 100).toFixed(0)}%{" "}
-                  <span className="text-xs font-normal text-[#718096]">
-                    ({selectedMutation.escapeRisk.toFixed(2)})
-                  </span>
-                </dd>
-              </div>
-
-              <div className="rounded-lg border border-[#E5EAF0] bg-white p-3">
-                <dt className="text-xs text-[#718096]">Sample Viability Score</dt>
-                <dd className="mt-1 font-mono text-sm font-semibold text-[#172B3A]">
-                  {(selectedMutation.viabilityScore * 100).toFixed(0)}%{" "}
-                  <span className="text-xs font-normal text-[#718096]">
-                    ({selectedMutation.viabilityScore.toFixed(2)})
-                  </span>
-                </dd>
-              </div>
-            </dl>
-
-            <div className="rounded-lg border border-[#E5EAF0] bg-[#F5F7F8]/70 p-3 text-xs leading-relaxed text-[#718096]">
-              <span className="font-medium text-[#172B3A]">Illustrative Note: </span>
-              The scores and substitution metrics shown above for{" "}
-              <span className="font-mono font-medium text-[#172B3A]">
-                {selectedMutation.id}
-              </span>{" "}
-              are static sample data for UI demonstration and do not represent actual biological predictions.
-            </div>
-          </div>
+          ) : (
+            <p className="mt-4 text-xs text-[#718096]">
+              No mutation records available to inspect.
+            </p>
+          )}
         </section>
       </div>
 
@@ -423,7 +386,8 @@ function MutationIntelligence() {
               <SampleBadge label="Sample Data — Not Biological Predictions" />
             </div>
             <p className="mt-0.5 text-xs text-[#718096]">
-              Showing {filteredMutations.length} of {SAMPLE_MUTATIONS.length} sample entries. Click a row to inspect details.
+              Showing {filteredMutations.length} of {activeMutations.length}{" "}
+              {dataSource.isSampleData ? "illustrative reference" : "analysis"} entries. Click a row to inspect details.
             </p>
           </div>
 
@@ -506,7 +470,7 @@ function MutationIntelligence() {
                 </tr>
               ) : (
                 filteredMutations.map((row) => {
-                  const isSelected = row.id === selectedMutation.id;
+                  const isSelected = row.id === selectedMutation?.id;
                   return (
                     <tr
                       key={row.id}
